@@ -7,6 +7,7 @@ describe("authentication input schemas", () => {
     const result = registerSchema.safeParse({
       name: " Ada ",
       email: " ADA@EXAMPLE.COM ",
+      phoneNumber: "+62 812-3456-7890",
       password: "correct horse battery",
     });
 
@@ -21,7 +22,18 @@ describe("authentication input schemas", () => {
     const result = registerSchema.safeParse({
       name: "Ada",
       email: "ada@example.com",
+      phoneNumber: "081234567890",
       password: "é".repeat(37),
+    });
+
+    it("requires a phone number for registration", () => {
+      const result = registerSchema.safeParse({
+        name: "Ada",
+        email: "ada@example.com",
+        password: "correct horse battery",
+      });
+
+      assert.equal(result.success, false);
     });
 
     assert.equal(result.success, false);

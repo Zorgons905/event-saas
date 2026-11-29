@@ -1,24 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NARAKARSA frontend
+
+The Next.js app includes `/login` and `/register` pages connected to the backend authentication API.
 
 ## Getting Started
 
-First, run the development server:
+Start the backend from `backend/` first. Configure `DATABASE_URL` and `JWT_SECRET`
+in `backend/.env`, then apply the Prisma migration with `npm run db:migrate`
+before starting the API with `npm run dev`. Keep `.env` private.
+
+From `frontend/`, install dependencies and start the frontend:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/login](http://localhost:3000/login) to sign in or
+[http://localhost:3000/register](http://localhost:3000/register) to create a test account.
+The authentication pages call `http://localhost:4000` by default. To use a
+different backend URL, set `NEXT_PUBLIC_API_URL` before starting Next.js.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The API must allow the frontend origin through its `FRONTEND_ORIGIN` setting.
+Successful responses are shown in the page; the returned token is not persisted
+in the browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The root route (`/`) remains the existing component demo.
 
 ## Learn More
 

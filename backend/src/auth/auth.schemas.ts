@@ -11,6 +11,7 @@ const passwordSchema = z
 export const registerSchema = z.object({
   name: z.string().trim().min(1).max(80),
   email: z.string().trim().toLowerCase().email().max(254),
+  phoneNumber: z.string().trim().min(1).max(20),
   password: passwordSchema,
 });
 

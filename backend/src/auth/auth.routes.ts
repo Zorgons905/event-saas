@@ -42,12 +42,28 @@ authRouter.post("/register", async (request, response) => {
     return;
   }
 
-  const { name, email, password } = parsed.data;
+  const { name, email, phoneNumber, password } = parsed.data;
+  const customerRole = await prisma.roles.findUnique({
+    where: { name: "CUSTOMER" },
+    select: { id: true },
+  });
+
+  if (!customerRole) {
+    response.status(503).json({ error: "Registration is not configured" });
+    return;
+  }
+
   const passwordHash = await bcrypt.hash(password, 12);
 
   try {
     const user = await prisma.user.create({
-      data: { name, email, passwordHash },
+      data: {
+        name,
+        email,
+        phoneNumber,
+        passwordHash,
+        roleId: customerRole.id,
+      },
       select: publicUserSelect,
     });
 
